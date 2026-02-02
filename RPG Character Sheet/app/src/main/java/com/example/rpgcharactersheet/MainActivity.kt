@@ -35,7 +35,7 @@ fun CharacterSheetScreen() {
     var dex by remember { mutableIntStateOf(10) }
     var wis by remember { mutableIntStateOf(10) }
 
-    var rollingStat by remember { mutableStateOf<String?>(null) } // para bloquear solo 1 botón mientras anima
+    var rollingStat by remember { mutableStateOf<String?>(null) }
 
     fun rollAnimated(onValue: (Int) -> Unit, statName: String) {
         scope.launch {
@@ -99,7 +99,7 @@ fun CharacterSheetScreen() {
 
             Text("Total: $total", style = MaterialTheme.typography.headlineSmall)
 
-            // Feedback
+
             when {
                 total < 30 -> Text("Re-roll recommended!", color = Color.Red, style = MaterialTheme.typography.bodyLarge)
                 total >= 50 -> Text("Godlike!",color = Color(0xFF2E7D32), style = MaterialTheme.typography.bodyLarge)

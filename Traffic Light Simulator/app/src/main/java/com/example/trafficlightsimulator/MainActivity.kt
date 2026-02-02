@@ -35,7 +35,7 @@ class MainActivity : ComponentActivity() {
 fun TrafficLightScreen() {
     var state by remember { mutableStateOf(Light.Red) }
 
-    // Corre una vez y luego se queda ciclando
+
     LaunchedEffect(Unit) {
         while (isActive) {
             state = Light.Red
